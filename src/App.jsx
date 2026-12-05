@@ -1,12 +1,12 @@
 import React, { useCallback, useRef, useState } from "react";
-import Header from "./Header.jsx";
-import AuthModal from "./AuthModal.jsx";
-import HeroTitle from "./HeroTitle.jsx";
-import ServicesSection from "./ServicesSection.jsx";
-import TeamSection from "./TeamSection.jsx";
-import AboutSection from "./AboutSection.jsx";
-import Footer from "./Footer.jsx";
-import ThreeScene from "./ThreeScene.jsx";
+import Header from "./components/Header.jsx";
+import AuthModal from "./components/AuthModal.jsx";
+import HeroTitle from "./sections/HeroTitle.jsx";
+import ServicesSection from "./sections/ServicesSection.jsx";
+import TeamSection from "./sections/TeamSection.jsx";
+import AboutSection from "./sections/AboutSection.jsx";
+import Footer from "./components/Footer.jsx";
+import ThreeScene from "./three/ThreeScene.jsx";
 
 /** The whole page is composed and mounted by one React root. */
 export default function App() {
