@@ -59,7 +59,7 @@ const header = fs.readFileSync(path.join(projectRoot, "src/components/Header.jsx
 if (/open-auth-modal/.test(header)) errors.push("src/components/Header.jsx: obsolete open-auth-modal event still exists");
 const scene = fs.readFileSync(path.join(projectRoot, "src/three/ThreeScene.jsx"), "utf8");
 for (const selector of ['getElementById("scene")', 'getElementById("hero")', 'getElementById("ribbon-1")']) {
-  if (scene.includes(selector)) errors.push(`src/ThreeScene.jsx: obsolete DOM lookup remains: ${selector}`);
+  if (scene.includes(selector)) errors.push(`src/three/ThreeScene.jsx: obsolete DOM lookup remains: ${selector}`);
 }
 
 if (errors.length) {
