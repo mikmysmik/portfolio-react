@@ -10,6 +10,7 @@
     "check": "node scripts/check-project.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "three": "^0.180.0"

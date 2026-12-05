@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MIKMYS</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .account-layout {
+            display: grid;
+            grid-template-columns: 29% minmax(0, 1fr);
+            width: 100%;
+            height: 100vh;
+            min-height: 0;
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        /* Большая серая панель слева */
+        .account-sidebar {
+            background-color: #E9DFD2;
+            height: 110%;
+            min-height: 0;
+            position: relative;
+            margin-top: -2%;
+            margin-left: -2%;
+
+        }
+
+        .account-buttons {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            gap: 30px;
+            width: 355px;
+
+            z-index: 2;
+        }
+
+        .account-button {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+
+            width: 100%;
+            height: 55px;
+            padding: 0 22px;
+            box-sizing: border-box;
+
+            background: #70452F;
+            color: #FFF9F0;
+            border: none;
+            border-radius: 12px;
+
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 600;
+
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .account-button svg {
+            width: 25px;
+            height: 25px;
+
+            flex-shrink: 0;
+
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .account-button.active {
+            background: #F7F1E8;
+            color: #493526;
+            border: 2px solid #70452F;
+        }
+
+        .account-button:not(.active):hover {
+            background: #EDE1D2;
+        }
+
+        .account-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 110px 110px;
+            gap: 20px 48px;
+            margin-top: 300px;
+
+            padding: 30px 38px;
+            align-content: start;
+        }
+
+        .account-block {
+            background-color: #E9DFD2;
+        }
+
+        .account-block-top {
+            grid-column: 1 / 3;
+            height: 110px;
+        }
+
+        .account-block-bottom-left {
+            height: 156px;
+        }
+
+        .account-block-bottom-right {
+            height: 156px;
+        }
+
+        
+        .sidebar-decoration {
+            position: absolute;
+            bottom: -40%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            z-index: 1;
+        }
+
+        .sidebar-decoration model-viewer {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+
+        
+    </style>
+
+    <script
+        type="module"
+        src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+    </script>
+</head>
+
+
+<body class="is-loading">
+    <main class="account-layout">
+
+        <aside class="account-sidebar">
+
+            <div class="account-buttons">
+
+                <button class="account-button active" type="button">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 10.5L12 3L21 10.5"/>
+                        <path d="M5 9.5V21H19V9.5"/>
+                        <path d="M9 21V14H15V21"/>
+                    </svg>
+
+                    <span>Home</span>
+
+                </button>
+
+
+                <button class="account-button" type="button">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="4" y="5" width="16" height="16" rx="2"/>
+                        <path d="M9 5V3H15V5"/>
+                        <path d="M8 11H16M8 15H14"/>
+                    </svg>
+                    <span>Orders</span>
+                </button>
+
+
+                <button class="account-button" type="button">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20.8 8.8C20.8 14 12 20 12 20S3.2 14 3.2 8.8A4.5 4.5 0 0 1 12 6.5A4.5 4.5 0 0 1 20.8 8.8Z"/>
+                    </svg>
+                    <span>Favorites</span>
+                </button>
+
+
+                <button class="account-button" type="button">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M8 15C9 13 11 12 13 12C15 12 16 13 17 15"/>
+                        <circle cx="9" cy="9" r="1"/>
+                        <circle cx="15" cy="9" r="1"/>
+                    </svg>
+                    <span>Support</span>
+                </button>
+
+            </div>
+
+            <div class="sidebar-decoration">
+
+                <model-viewer
+                    src="/models/sidebar-tools.glb"
+                    interaction-prompt="none"
+                    shadow-intensity="0"
+                    exposure="1"
+                    camera-orbit="0deg 104deg 20m"
+                    field-of-view="100deg"
+                    min-camera-orbit="auto auto 20m"
+                    max-camera-orbit="auto auto 20m">
+                </model-viewer>
+
+            </div>
+        </aside>
+
+        <section class="account-content">
+
+            <div class="account-block account-block-top"></div>
+
+            <div class="account-block account-block-bottom-left"></div>
+
+            <div class="account-block account-block-bottom-right"></div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const accountButtons = document.querySelectorAll('.account-button');
+
+        accountButtons.forEach(button => {
+
+            button.addEventListener('click', () => {
+
+                accountButtons.forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                button.classList.add('active');
+
+            });
+
+        });
+    </script>
+</body>
+
+</html>
+
